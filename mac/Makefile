@@ -3,9 +3,9 @@ GNU_PREFIX =
 CC=$(GNU_PREFIX)gcc
 LD=$(GNU_PREFIX)ld
 
-SDL_ROOT = libs
-SDL_IMAGE_ROOT = libs
-LIBPNG_ROOT = libs
+SDL_ROOT = /opt/homebrew
+SDL_IMAGE_ROOT = /opt/homebrew
+LIBPNG_ROOT = /opt/homebrew
 
 SDL_LIB = $(SDL_ROOT)/lib/libSDL2-2.0.0.dylib
 SDL_IMAGE_LIB = $(SDL_IMAGE_ROOT)/lib/libSDL2_image-2.0.0.dylib
@@ -58,9 +58,7 @@ $(TARGET): $(BUILD_FOLDER) $(OBJECTS)
 	@echo -n "Linking ..."
 	@$(CC) $(CFLAGS) $(LDFLAGS) $(OBJECTS) -o $@ $(LDLIBS)
 	echo $(shell pwd)
-	@install_name_tool -change $$(otool -L $(TARGET) | grep libSDL2-2.0.0.dylib | cut -d ' ' -f 1 | sed -e 's/	//g') @executable_path/libSDL2-2.0.0.dylib $(TARGET)
-	@install_name_tool -change $$(otool -L $(TARGET) | grep libSDL2_image-2.0.0.dylib | cut -d ' ' -f 1 | sed -e 's/	//g') @executable_path/libSDL2_image-2.0.0.dylib $(TARGET)
-	@install_name_tool -change $$(otool -L $(TARGET) | grep libpng16.16.dylib | cut -d ' ' -f 1 | sed -e 's/	//g') @executable_path/libpng16.16.dylib $(TARGET)
+	@install_name_tool -add_rpath $(SDL_ROOT)/lib $(TARGET) 2>/dev/null || true
 	@echo " -> $@"
 	@echo
 
